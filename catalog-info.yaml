@@ -1,12 +1,12 @@
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: spring-boot-pii-masking
+  name: springboot-pii-masking
   description: Spring Boot application with PII masking in logs
   annotations:
     backstage.io/techdocs-ref: dir:.
-    backstage.io/source-location: url:https://github.com/your-org/spring-boot-pii-masking
-    backstage.io/kubernetes-label-selector: 'app.kubernetes.io/part-of=spring-boot-pii-masking'
+    backstage.io/source-location: url:https://github.com/chuasoonee/springboot-pii-masking
+    backstage.io/kubernetes-label-selector: 'app.kubernetes.io/part-of=springboot-pii-masking'
   tags:
     - java
     - spring-boot
@@ -15,8 +15,8 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: security-team
-  system: data-protection
+  owner: backend
+  system: technology
   providesApis:
     - pii-masking-api
   consumesApis:
