@@ -1,0 +1,29 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: spring-boot-pii-masking
+  description: Spring Boot application with PII masking in logs
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/source-location: url:https://github.com/your-org/spring-boot-pii-masking
+    backstage.io/kubernetes-label-selector: 'app.kubernetes.io/part-of=spring-boot-pii-masking'
+  tags:
+    - java
+    - spring-boot
+    - security
+    - pii-masking
+spec:
+  type: service
+  lifecycle: production
+  owner: security-team
+  system: data-protection
+  providesApis:
+    - pii-masking-api
+  consumesApis:
+    - logging-service-api
+
+  # Golden Path specific annotations
+  annotations:
+    golden-path/logging-pii-masking: enabled
+    golden-path/log-masking-rules-version: 1.0.0
+    golden-path/logback-config-version: 2.1.0
